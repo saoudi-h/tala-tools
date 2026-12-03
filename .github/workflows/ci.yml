@@ -1,0 +1,55 @@
+name: CI
+
+on:
+    pull_request:
+    push:
+        branches:
+            - main
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    validate:
+        name: Validate (Node ${{ matrix.node-version }})
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        strategy:
+            fail-fast: false
+            matrix:
+                node-version:
+                    - '24.11.0'
+                    - '26.14.0'
+        steps:
+            - name: Checkout branch
+              uses: actions/checkout@v6
+
+            - name: Install dependencies
+              uses: ./.github/actions/install
+              with:
+                  node-version: ${{ matrix.node-version }}
+
+            - name: Build
+              run: pnpm build
+
+            - name: Lint
+              run: pnpm lint
+
+            - name: Typecheck
+              run: pnpm typecheck
+
+            - name: Test
+              run: pnpm test
+
+            - name: Check Prettier formatting
+              run: pnpm format:check
+
+            - name: Check Oxfmt formatting
+              run: pnpm oxfmt
+
+            - name: Run Oxlint
+              run: pnpm oxlint

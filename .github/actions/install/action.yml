@@ -1,13 +1,27 @@
 name: "Install"
-description: "Sets up Node.js and runs install"
+description: "Sets up Node.js and installs dependencies"
+
+inputs:
+  node-version:
+    description: "Node.js version to install. Defaults to .nvmrc."
+    required: false
+    default: ""
 
 runs:
   using: composite
   steps:
-    - name: Read Node.js version from .nvmrc
-      id: nvmrc
+    - name: Resolve Node.js version
+      id: node
       shell: bash
-      run: echo "NODE_VERSION=$(cat .nvmrc)" >> $GITHUB_OUTPUT
+      env:
+        REQUESTED_NODE_VERSION: ${{ inputs.node-version }}
+      run: |
+        if [ -n "$REQUESTED_NODE_VERSION" ]; then
+          version="$REQUESTED_NODE_VERSION"
+        else
+          version="$(cat .nvmrc)"
+        fi
+        echo "version=$version" >> "$GITHUB_OUTPUT"
 
     - name: Setup pnpm
       uses: pnpm/action-setup@v6
@@ -15,7 +29,7 @@ runs:
     - name: Set up Node.js
       uses: actions/setup-node@v6
       with:
-        node-version: ${{ steps.nvmrc.outputs.NODE_VERSION }}
+        node-version: ${{ steps.node.outputs.version }}
         registry-url: "https://registry.npmjs.org"
         cache: "pnpm"
 
@@ -27,4 +41,4 @@ runs:
 
     - name: Install dependencies
       shell: bash
-      run: pnpm install
+      run: pnpm install --frozen-lockfile

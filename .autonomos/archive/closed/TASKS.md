@@ -18,3 +18,8 @@
 ## Closed 2026-11-08
 
 - [x] **[PROTO-01]** Upgrade Autonomos protocol to 0.8.1 and migrate records to format 2 `Priority: 🔴` `Complexity: S` `Completed: 2026-11-08`
+
+## Closed 2026-12-03
+
+- [x] **[DEPS-02]** Update dependencies, remove obsolete repo artifacts, and assess Bun fmt/check adoption `Priority: 🟠` `Complexity: M` `Completed: 2026-12-03`
+- [x] **[OPS-02]** Add pull-request/push CI and secure the local npm token `Priority: 🟠` `Complexity: M` `Completed: 2026-12-03` [Worklog](../../worklogs/2026-12-03-OPS-02.md)
