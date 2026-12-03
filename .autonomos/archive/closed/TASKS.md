@@ -23,3 +23,5 @@
 
 - [x] **[DEPS-02]** Update dependencies, remove obsolete repo artifacts, and assess Bun fmt/check adoption `Priority: 🟠` `Complexity: M` `Completed: 2026-12-03`
 - [x] **[OPS-02]** Add pull-request/push CI and secure the local npm token `Priority: 🟠` `Complexity: M` `Completed: 2026-12-03` [Worklog](../../worklogs/2026-12-03-OPS-02.md)
+- [x] **[PRES-01]** Complete GitHub community files, documentation, metadata, and main branch protection ([PR #17](https://github.com/saoudi-h/tala-tools/pull/17)) `Priority: 🟠` `Complexity: M` `Completed: 2026-12-03`
+- [x] **[OPS-03]** Republish the rejected release package and guard the release workflow ([worklog](../../worklogs/2026-12-03-OPS-03.md)) `Priority: 🔴` `Complexity: M` `Completed: 2026-12-03`
