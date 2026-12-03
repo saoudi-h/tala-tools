@@ -2,6 +2,31 @@
     "name": "tala-tools",
     "private": true,
     "type": "module",
+    "description": "Shared ESLint, Prettier, Oxc, TypeScript, tsdown, and Git worktree tooling for TypeScript projects.",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/saoudi-h/tala-tools.git"
+    },
+    "author": {
+        "name": "Saoudi Hakim",
+        "url": "https://hakimsaoudi.dev",
+        "email": "saoudihakim@gmail.com"
+    },
+    "keywords": [
+        "eslint",
+        "prettier",
+        "oxlint",
+        "oxfmt",
+        "typescript",
+        "tsconfig",
+        "tsdown",
+        "monorepo",
+        "pnpm",
+        "turborepo",
+        "config",
+        "worktree"
+    ],
     "scripts": {
         "build": "turbo run build",
         "dev": "turbo run dev",
@@ -9,6 +34,8 @@
         "oxfmt": "oxfmt --check packages/oxfmt packages/oxlint oxfmt.config.ts oxlint.config.ts",
         "oxlint": "oxlint --config oxlint.config.ts packages/oxfmt packages/oxlint",
         "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+        "format:check": "prettier --check \"**/*.{ts,tsx,md}\"",
+        "test": "turbo run test",
         "typecheck": "turbo run typecheck",
         "prepare": "husky",
         "pre-commit": "turbo pre-commit --concurrency=1",
@@ -18,32 +45,31 @@
     },
     "devDependencies": {
         "@autonomos/cli": "^0.8.5",
-        "@changesets/cli": "^3.0.3",
-        "@commitlint/cli": "^21.2.4",
-        "@commitlint/config-conventional": "^21.2.4",
-        "@commitlint/types": "^21.2.3",
+        "@changesets/cli": "^3.1.0",
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
+        "@commitlint/types": "^21.3.0",
         "@tala-tools/eslint": "workspace:*",
         "@tala-tools/oxfmt": "workspace:*",
         "@tala-tools/oxlint": "workspace:*",
         "@tala-tools/prettier": "workspace:*",
         "@tala-tools/tsconfig": "workspace:*",
-        "eslint-plugin-better-tailwindcss": "^4.10.0",
+        "eslint-plugin-better-tailwindcss": "^4.11.0",
         "husky": "^9.1.7",
-        "lint-staged": "^17.6.0",
-        "oxfmt": "^0.77.0",
-        "oxlint": "^1.92.0",
-        "prettier": "^3.9.10",
+        "lint-staged": "^17.6.3",
+        "oxfmt": "^0.81.0",
+        "oxlint": "^1.96.0",
+        "prettier": "^3.10.2",
         "prettier-plugin-organize-imports": "^4.3.0",
-        "prettier-plugin-tailwindcss": "^0.8.1",
         "publint": "0.3.25",
         "tailwindcss": "^4.3.5",
-        "tsdown": "0.23.7",
-        "turbo": "^2.11.10",
+        "tsdown": "0.23.8",
+        "turbo": "^2.11.13",
         "typescript": "7.0.2",
-        "unplugin-unused": "0.5.7"
+        "unplugin-unused": "0.6.0"
     },
-    "packageManager": "pnpm@12.14.0",
+    "packageManager": "pnpm@12.25.1",
     "engines": {
-        "node": ">=22.18.0"
+        "node": "^24.11.0 || >=26.0.0"
     }
 }

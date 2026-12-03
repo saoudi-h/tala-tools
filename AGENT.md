@@ -23,10 +23,10 @@ worktrees.
 
 ## Stack
 
-- TypeScript, ESM-only, pnpm 11, Turborepo, and tsdown.
+- TypeScript, ESM-only, pnpm 12, Turborepo, and tsdown.
 - ESLint flat configs and Prettier 3, plus Oxlint and Oxfmt for the Oxc migration.
 - Vitest tests in `packages/wt`.
-- Runtime support: Bun and Node.js `>=20.19.0`.
+- Runtime support: Bun and Node.js `^24.11.0 || >=26.0.0`.
 
 ## Key Directories
 
@@ -42,10 +42,12 @@ worktrees.
 ## Constraints
 
 - Keep every package ESM-only.
-- The repository toolchain requires Node `>=22.18.0` and Bun, matching the
-  root `engines` field and the tsdown `0.23` build. The published packages keep
-  their Node `>=20.19.0` runtime support, so `@tala-tools/tsdown` stays on
-  tsdown `0.21.7` and `unplugin-unused` `0.5.7`.
+- The repository toolchain requires Node `^24.11.0 || >=26.0.0` and pnpm 12,
+  matching the root `engines` field and the tsdown `0.23` build. Bun is not
+  required for development; Bun compatibility applies to the Bun-specific
+  tsconfig presets and Bun-targeted consumer projects. `@tala-tools/tsdown`
+  uses tsdown `0.23.8`, `unplugin-unused` `0.6.0`, and the `unrun` config
+  loader.
 - `eslint-plugin-react` is not part of `@tala-tools/eslint`: it still declares
   ESLint 9 as its maximum peer and crashes on ESLint 10 when a rule loads
   (`context.getSourceCode` was removed). Consumers needing React rules use
@@ -56,7 +58,11 @@ worktrees.
   check.
 - In `@tala-tools/tsdown`, pin `tsdown`, `publint`, and `unplugin-unused` to
   exact versions.
-- Preserve Bun and Node.js `>=20.19.0` compatibility across packages.
+- Preserve Bun and Node.js `^24.11.0 || >=26.0.0` compatibility across packages.
+- Defer the Bun built-ins offering until `bun lint` ships in a stable Bun
+  release. `bun fmt` and `bun check` are stable, but do not add a
+  `@tala-tools/bun` package or CLI before all three commands are generally
+  available.
 - For Oxc adoption, prefer native Oxlint rules and Oxfmt features; use ESLint
   compatibility plugins only for material coverage gaps.
 - `@tala-tools/oxlint` and `@tala-tools/oxfmt` coexist with the existing ESLint
@@ -86,11 +92,12 @@ worktrees.
 - During Oxc migration, native Oxlint correctness rules and unused-variable
   findings start as warnings. Raise selected rules to errors only after
   comparison against the existing ESLint baseline.
-- The root toolchain and Oxc packages use TypeScript 7. `@tala-tools/eslint`
-  keeps an exact TypeScript 6 devDependency for its legacy `typescript-eslint`
-  toolchain, whose peer range still excludes TypeScript 7. This intentional
-  dual-version setup must remain isolated to that package; consumers migrating
-  to `@tala-tools/oxlint` do not depend on the legacy TypeScript 6 path.
+- The root toolchain, Oxc packages, and `@tala-tools/tsdown` use TypeScript 7.
+  `@tala-tools/eslint` keeps an exact TypeScript 6 devDependency for its legacy
+  `typescript-eslint` toolchain, whose peer range still excludes TypeScript 7.
+  This intentional dual-version setup must remain isolated to that package;
+  consumers migrating to `@tala-tools/oxlint` do not depend on the legacy
+  TypeScript 6 path.
 - The commerce storefront already carries `oxlint` and `oxlint-tsgolint`, but
   had no shared Tala Oxc configuration. Its clean ESLint run is the baseline
   for promoting new Oxlint diagnostics beyond warnings.
