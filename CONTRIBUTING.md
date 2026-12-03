@@ -60,6 +60,11 @@ pnpm changeset
 Select the affected packages and describe the change in user-facing terms.
 Documentation, CI, and repository-only changes do not need a changeset.
 
+The `Release` workflow then opens a `ci(changesets): version packages` pull
+request. GitHub does not start CI for pull requests opened with the workflow's
+`GITHUB_TOKEN`, so approve the pending `Validate` run before merging it. Merging
+publishes the released packages through npm trusted publishing (OIDC).
+
 ## Adding a package
 
 A new published package should include:
