@@ -1,5 +1,15 @@
 # @tala-tools/wt
 
+## 0.2.0
+
+### Minor Changes
+
+- 733f153: Raise the supported runtime to Node.js `^24.11.0 || >=26.0.0`.
+
+    This drops Node.js 20 and 22 support. `@tala-tools/tsdown` now targets tsdown
+    `0.23.8`, `unplugin-unused` `0.6.0`, and TypeScript 7, and loads its config with
+    `unrun`.
+
 ## 0.1.4
 
 ### Patch Changes
