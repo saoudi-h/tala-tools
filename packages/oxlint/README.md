@@ -27,6 +27,25 @@ export default defineConfig({
 })
 ```
 
+Use `base` with `react` for React projects:
+
+```typescript
+import { base, react } from '@tala-tools/oxlint'
+import { defineConfig } from 'oxlint'
+
+export default defineConfig({
+    extends: [base, react],
+})
+```
+
+## Presets
+
+- `base`: TypeScript correctness and style rules.
+- `react`: React Hooks rules.
+- `next`: Next.js rules.
+- `tailwind`: Tailwind class ordering, wrapping, and correctness rules.
+- `typeAware`: opt-in rules that require `oxlint-tsgolint`.
+
 `tailwind` is the authority for Tailwind class ordering, wrapping, and
 correctness rules such as `no-unknown-classes`. Oxfmt deliberately leaves
 Tailwind sorting disabled to prevent conflicting auto-fixes. Project-specific
@@ -55,3 +74,7 @@ export default defineConfig({
     },
 })
 ```
+
+## License
+
+MIT

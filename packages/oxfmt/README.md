@@ -22,3 +22,7 @@ The preset preserves Tala's existing formatting conventions and enables native
 import sorting. Tailwind class ordering is intentionally disabled: use the
 `tailwind` preset from `@tala-tools/oxlint`, which also validates classes with
 the project Tailwind context.
+
+## License
+
+MIT

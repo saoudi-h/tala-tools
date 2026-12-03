@@ -1,0 +1,62 @@
+name: Feature request
+description: Propose a change or addition to a Tala Tools package.
+title: '[feature]: '
+labels: ['enhancement']
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Describe the problem first. A concrete use case is more useful than a list of possible implementations.
+    - type: dropdown
+      id: package
+      attributes:
+          label: Affected package
+          options:
+              - '@tala-tools/eslint'
+              - '@tala-tools/oxlint'
+              - '@tala-tools/prettier'
+              - '@tala-tools/oxfmt'
+              - '@tala-tools/tsconfig'
+              - '@tala-tools/tsdown'
+              - '@tala-tools/wt'
+              - Repository or CI
+              - New package
+      validations:
+          required: true
+    - type: textarea
+      id: problem
+      attributes:
+          label: Problem
+          description: What are you trying to do, and what gets in the way?
+      validations:
+          required: true
+    - type: textarea
+      id: proposal
+      attributes:
+          label: Proposed solution
+          description: Describe the behavior or API you would like to see.
+      validations:
+          required: true
+    - type: textarea
+      id: alternatives
+      attributes:
+          label: Alternatives considered
+          description: Existing workarounds, other tools, or approaches you evaluated.
+      validations:
+          required: false
+    - type: textarea
+      id: context
+      attributes:
+          label: Additional context
+          description: Examples, links, or constraints that would help evaluate the request.
+      validations:
+          required: false
+    - type: checkboxes
+      id: checks
+      attributes:
+          label: Checklist
+          options:
+              - label: I searched existing issues and discussions before opening this request.
+                required: true
+              - label: This request is in scope for a shared tooling package.
+                required: true

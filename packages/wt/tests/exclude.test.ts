@@ -23,6 +23,10 @@ beforeEach(() => {
     execFileSync('git', ['init', repoPath], { stdio: 'pipe' })
     execFileSync('git', ['config', 'user.email', 'test@test.com'], { cwd: repoPath, stdio: 'pipe' })
     execFileSync('git', ['config', 'user.name', 'Test'], { cwd: repoPath, stdio: 'pipe' })
+    execFileSync('git', ['config', 'commit.gpgsign', 'false'], {
+        cwd: repoPath,
+        stdio: 'pipe',
+    })
     writeFileSync(path.join(repoPath, 'README.md'), '# Test')
     execFileSync('git', ['add', '.'], { cwd: repoPath, stdio: 'pipe' })
     execFileSync('git', ['commit', '-m', 'init'], { cwd: repoPath, stdio: 'pipe' })

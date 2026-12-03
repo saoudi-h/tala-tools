@@ -1,55 +1,79 @@
 # Tala Tools
 
-A collection of shared configurations and tools for Tala projects.
+[![CI](https://github.com/saoudi-h/tala-tools/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/saoudi-h/tala-tools/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+
+Shared tooling for my TypeScript projects. Tala Tools keeps linting, formatting,
+TypeScript, bundling, and Git worktree setup consistent across repositories
+instead of copying configuration between projects.
+
+The JavaScript packages are ESM-only and published under `@tala-tools`; the
+TypeScript presets ship as JSON. The packages are currently in `0.x`, so minor
+releases may include breaking changes while the APIs settle.
 
 ## Packages
 
-- [`@tala-tools/eslint`](./packages/eslint): ESLint Flat Configs (TypeScript, React, Next.js, Storybook, Tailwind).
-- [`@tala-tools/oxlint`](./packages/oxlint): Native-first Oxlint configurations (TypeScript, React, Next.js, Tailwind).
-- [`@tala-tools/prettier`](./packages/prettier): Prettier configuration.
-- [`@tala-tools/oxfmt`](./packages/oxfmt): Oxfmt configuration with import sorting.
-- [`@tala-tools/tsconfig`](./packages/tsconfig): Shared TypeScript configurations.
-- [`@tala-tools/tsdown`](./packages/tsdown): Shared build configuration using Rolldown.
+| Package                                       | What it provides                                                               |
+| --------------------------------------------- | ------------------------------------------------------------------------------ |
+| [`@tala-tools/eslint`](./packages/eslint)     | ESLint flat configs for TypeScript, React, Next.js, Storybook, and Tailwind.   |
+| [`@tala-tools/oxlint`](./packages/oxlint)     | Native-first Oxlint presets for TypeScript, React, Next.js, and Tailwind.      |
+| [`@tala-tools/prettier`](./packages/prettier) | Prettier defaults with import organization.                                    |
+| [`@tala-tools/oxfmt`](./packages/oxfmt)       | Oxfmt defaults with native import sorting.                                     |
+| [`@tala-tools/tsconfig`](./packages/tsconfig) | TypeScript configs for Node, Next.js, React libraries, Remotion, and Bun.      |
+| [`@tala-tools/tsdown`](./packages/tsdown)     | tsdown build presets with declarations, publint, and unused-dependency checks. |
+| [`@tala-tools/wt`](./packages/wt)             | CLI for syncing local resources into Git worktrees.                            |
+
+Each package README documents installation, configuration, and usage.
+
+## Requirements
+
+- Node.js `^24.11.0 || >=26.0.0`
+- pnpm `12` (the exact version is pinned in `packageManager`)
+- Bun is optional; it is only needed for the Bun-specific `@tala-tools/tsconfig`
+  presets and Bun-targeted projects
 
 ## Development
 
-This monorepo uses [PNPM](https://pnpm.io/) and [Turbo](https://turbo.build/).
-
-### Requirements
-
-- Node.js `>=22.18.0`
-- Bun
-- PNPM `12` (the version is pinned in `packageManager`)
-
-### Setup
-
 ```bash
 pnpm install
-```
-
-### Build
-
-```bash
 pnpm build
 ```
 
-### Versioning & Publishing
+Common commands:
 
-Versioning is managed by [Changesets](https://github.com/changesets/changesets).
+| Command             | Purpose                                                 |
+| ------------------- | ------------------------------------------------------- |
+| `pnpm build`        | Build every package with tsdown.                        |
+| `pnpm lint`         | Run each package's lint command through Turbo.          |
+| `pnpm typecheck`    | Type-check every package.                               |
+| `pnpm test`         | Run the Vitest suite.                                   |
+| `pnpm format:check` | Check Markdown and TypeScript formatting with Prettier. |
+| `pnpm format`       | Apply Prettier formatting.                              |
+| `pnpm oxfmt`        | Check the Oxfmt preset and configuration.               |
+| `pnpm oxlint`       | Check the Oxlint presets and configuration.             |
+| `pnpm changeset`    | Record a release note for a published package change.   |
 
-1. Create a changeset:
-    ```bash
-    pnpm changeset
-    ```
-2. Commit it and push to `main`. The `Release` workflow opens a `Version Packages`
-   pull request with the bumped versions and changelogs.
-3. Merge that pull request. The workflow publishes the unreleased packages to
-   NPM.
+### Repository layout
 
-Publishing uses [npm trusted publishing](https://docs.npmjs.com/trusted-publishers)
-(OIDC), so no npm token is stored in the repository. Each package in the
-`@tala-tools` scope trusts the `saoudi-h/tala-tools` repository and the
-`release.yml` workflow.
+- `packages/` — published packages and shared presets.
+- `.github/` — CI, release automation, and contribution templates.
+- `.autonomos/` — task and decision records used by the project's agent workflow.
+
+## Publishing
+
+Versioning and publishing use [Changesets](https://github.com/changesets/changesets).
+Add a changeset for every change that affects a published package, merge the
+generated version pull request, and let the `Release` workflow publish through
+[npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC). No
+long-lived npm token is stored in the repository.
+
+See [CONTRIBUTING.md](./CONTRIBUTING.md) for the complete workflow.
+
+## Contributing
+
+- [Contributing guide](./CONTRIBUTING.md)
+- [Code of conduct](./CODE_OF_CONDUCT.md)
+- [Security policy](./SECURITY.md)
 
 ## Other projects
 
@@ -63,4 +87,4 @@ Related open-source projects by [Hakim Saoudi](https://github.com/saoudi-h):
 
 ## License
 
-MIT
+[MIT](./LICENSE)

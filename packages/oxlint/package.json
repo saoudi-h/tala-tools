@@ -43,7 +43,7 @@
     "peerDependencies": {
         "eslint-plugin-better-tailwindcss": "^4.7.0",
         "oxlint": "^1.75.0",
-        "oxlint-tsgolint": "^7.0.2003",
+        "oxlint-tsgolint": "^7.0.2009",
         "tailwindcss": "^4.2.2"
     },
     "peerDependenciesMeta": {
@@ -58,6 +58,6 @@
         }
     },
     "engines": {
-        "node": ">=20.19.0"
+        "node": "^24.11.0 || >=26.0.0"
     }
 }

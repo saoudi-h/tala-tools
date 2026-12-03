@@ -11,6 +11,7 @@ build
 !turbo.json
 
 # Agents & System Directories
+.autonomos
 _bmad
 _bmad-output
 .agent
