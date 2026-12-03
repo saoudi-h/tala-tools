@@ -7,7 +7,7 @@
 
 ## 🚀 Active Sprint
 
-- [/] **[PRES-01]** Complete GitHub community files, documentation, metadata, and main branch protection `Priority: 🟠` `Complexity: M`
+- [/] **[PRES-01]** Complete GitHub community files, documentation, metadata, and main branch protection ([PR #17](https://github.com/saoudi-h/tala-tools/pull/17)) `Priority: 🟠` `Complexity: M`
 
 ## 🔮 Backlog
 
