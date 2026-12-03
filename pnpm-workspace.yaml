@@ -16,3 +16,7 @@ minimumReleaseAgeExclude:
   - '@autonomos/core@0.8.5'
   - eslint-plugin-storybook@11.0.1
   - prettier@3.10.2
+# A publish is asynchronous: the registry accepts the upload and serves the
+# version later. The default of 0 reports success immediately, so an upload that
+# never becomes available still looks published and gets tagged.
+publishWaitTimeout: 180000
