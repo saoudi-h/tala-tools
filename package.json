@@ -41,6 +41,7 @@
         "pre-commit": "turbo pre-commit --concurrency=1",
         "changeset:version": "changeset version",
         "release": "changeset publish",
+        "release:verify": "node scripts/verify-release.mjs",
         "autonomos": "autonomos"
     },
     "devDependencies": {
