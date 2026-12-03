@@ -67,6 +67,10 @@ generated version pull request, and let the `Release` workflow publish through
 [npm trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC). No
 long-lived npm token is stored in the repository.
 
+The version pull request is opened with the workflow's `GITHUB_TOKEN`, so GitHub
+does not start its CI automatically: approve the pending run from the pull
+request's Checks tab before merging.
+
 See [CONTRIBUTING.md](./CONTRIBUTING.md) for the complete workflow.
 
 ## Contributing
