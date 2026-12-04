@@ -12,8 +12,8 @@ overrides:
   'js-yaml@<4.3.2': '4.3.2'
   '@typescript-eslint/utils@<8.74.0': '8.74.0'
 minimumReleaseAgeExclude:
-  - '@autonomos/cli@0.8.5'
-  - '@autonomos/core@0.8.5'
+  - '@autonomos/cli@0.9.0'
+  - '@autonomos/core@0.9.0'
   - eslint-plugin-storybook@11.0.1
   - prettier@3.10.2
 # A publish is asynchronous: the registry accepts the upload and serves the
