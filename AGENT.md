@@ -125,3 +125,17 @@ worktrees.
   action targets CLI v3 and reads its NDJSON output events. The v1 action only
   recognizes the CLI v2 `New tag:` output, so it silently skips the git tags and
   the GitHub releases.
+
+## Browser automation (Camoufox)
+
+Default agent browser is the T3 Code integrated browser. When a site
+blocks it (typical: Google properties such as YouTube Studio or Gmail
+rejecting the Electron signature), use Camoufox instead: MCP server
+`camoufox` registered in T3 Code and Muse, driven by
+`~/projects/one-for-all/scripts/camoufox_mcp.py`. Persistent named
+sessions live outside repos in
+`~/.local/share/one-for-all/browser-profiles/<name>/` (known session:
+`google`, already logged in). Full rule: one-for-all `ENVIRONMENT.md`,
+section "Navigateur pour les agents (Camoufox)". Never send passwords
+through MCP tools: the user types secrets in the Camoufox window.
+
