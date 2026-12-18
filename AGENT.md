@@ -53,7 +53,7 @@ worktrees.
   matching the root `engines` field and the tsdown `0.23` build. Bun is not
   required for development; Bun compatibility applies to the Bun-specific
   tsconfig presets and Bun-targeted consumer projects. `@tala-tools/tsdown`
-  uses tsdown `0.23.8`, `unplugin-unused` `0.6.0`, and the `unrun` config
+  uses tsdown `0.23.10`, `unplugin-unused` `0.6.0`, and the `unrun` config
   loader.
 - `eslint-plugin-react` is not part of `@tala-tools/eslint`: it still declares
   ESLint 9 as its maximum peer and crashes on ESLint 10 when a rule loads
@@ -138,4 +138,3 @@ sessions live outside repos in
 `google`, already logged in). Full rule: one-for-all `ENVIRONMENT.md`,
 section "Navigateur pour les agents (Camoufox)". Never send passwords
 through MCP tools: the user types secrets in the Camoufox window.
-

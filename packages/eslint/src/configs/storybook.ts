@@ -7,6 +7,5 @@ export const storybook: Config[] = defineConfig([
     {
         ignores: ['!.storybook', 'storybook-static', '.turbo', 'node_modules', 'dist', '.vscode'],
     },
-    // @ts-expect-error unknown type issue
     ...storybookPlugin.configs['flat/recommended'],
 ])

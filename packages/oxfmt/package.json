@@ -41,7 +41,7 @@
         "format": "oxfmt"
     },
     "peerDependencies": {
-        "oxfmt": "^0.81.0"
+        "oxfmt": "^0.83.0"
     },
     "engines": {
         "node": "^24.11.0 || >=26.0.0"

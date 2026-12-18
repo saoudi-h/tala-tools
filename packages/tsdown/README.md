@@ -7,7 +7,7 @@ checks, and generated `exports` metadata.
 ## Installation
 
 ```bash
-pnpm add -D @tala-tools/tsdown tsdown@0.23.8
+pnpm add -D @tala-tools/tsdown tsdown@0.23.10
 ```
 
 `tsdown` is an exact peer dependency. Keep it aligned with the version declared
@@ -51,7 +51,7 @@ or any other tsdown option in your own config.
 ## Requirements
 
 - Node.js `^24.11.0 || >=26.0.0`
-- tsdown `0.23.8`
+- tsdown `0.23.10`
 
 ## License
 
