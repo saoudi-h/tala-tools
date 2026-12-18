@@ -45,4 +45,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Verify published versions
+        if: steps.changesets.outputs.published == 'true'
         run: pnpm release:verify
