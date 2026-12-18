@@ -34,6 +34,17 @@ minimumReleaseAgeExclude:
   - '@typescript/typescript-sunos-x64@7.1.2'
   - '@typescript/typescript-win32-arm64@7.1.2'
   - '@typescript/typescript-win32-x64@7.1.2'
+  # @next/eslint-plugin-next 16.5.3 and Turbo 2.11.17 were published on
+  # 2026-12-17; keep them installable inside the minimum release age window.
+  - '@next/eslint-plugin-next@16.5.3'
+  - eslint-plugin-turbo@2.11.17
+  - turbo@2.11.17
+  - '@turbo/linux-64@2.11.17'
+  - '@turbo/darwin-64@2.11.17'
+  - '@turbo/darwin-arm64@2.11.17'
+  - '@turbo/linux-arm64@2.11.17'
+  - '@turbo/windows-64@2.11.17'
+  - '@turbo/windows-arm64@2.11.17'
 # A publish is asynchronous: the registry accepts the upload and serves the
 # version later. The default of 0 reports success immediately, so an upload that
 # never becomes available still looks published and gets tagged. 180000ms was
