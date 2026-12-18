@@ -1,0 +1,1 @@
+- [/] **[DEPS-04]** Refresh @next/eslint-plugin-next 16.5.3 and Turbo 2.11.17, republish @tala-tools/eslint patch `🟠 High` `S`
