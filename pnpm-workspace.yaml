@@ -36,5 +36,7 @@ minimumReleaseAgeExclude:
   - '@typescript/typescript-win32-x64@7.1.2'
 # A publish is asynchronous: the registry accepts the upload and serves the
 # version later. The default of 0 reports success immediately, so an upload that
-# never becomes available still looks published and gets tagged.
-publishWaitTimeout: 180000
+# never becomes available still looks published and gets tagged. 180000ms was
+# too short for @tala-tools/eslint@0.3.1: the upload landed after the wait
+# timed out, so the release was published without its git tag.
+publishWaitTimeout: 600000
