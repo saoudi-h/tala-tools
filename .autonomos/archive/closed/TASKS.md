@@ -26,3 +26,7 @@
 - [x] **[PRES-01]** Complete GitHub community files, documentation, metadata, and main branch protection ([PR #17](https://github.com/saoudi-h/tala-tools/pull/17)) `Priority: 🟠` `Complexity: M` `Completed: 2026-12-03`
 - [x] **[OPS-03]** Republish the rejected release package and guard the release workflow ([worklog](../../worklogs/2026-12-03-OPS-03.md)) `Priority: 🔴` `Complexity: M` `Completed: 2026-12-03`
 - [x] **[OPS-04]** Strip tool attribution from `main` history and restore the missing `prettier@0.1.0` tag and release ([worklog](../../worklogs/2026-12-03-OPS-04.md)) `Priority: 🔴` `Complexity: M` `Completed: 2026-12-03`
+
+## Closed 2026-12-04
+
+- [x] **[MIGR-01]** Complete the `adopt-persona` agent migration for protocol 0.9.0-alpha `Priority: 🟠` `Complexity: S` `Completed: 2026-12-04` [Worklog](../../../../.autonomos/worklogs/2026-12-04-MIGR-01.md)## 🔮 Backlog

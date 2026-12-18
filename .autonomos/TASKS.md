@@ -7,4 +7,4 @@
 
 ## 🔮 Backlog
 
-_(Add future tasks here)_
+- [/] **[DEPS-03]** Refresh all dependencies: TypeScript 7.1.2, Oxc 0.83/1.98, exact tsdown pins; keep isolated TypeScript 6 for typescript-eslint `🟠 High` `M`

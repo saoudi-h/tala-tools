@@ -1,21 +1,39 @@
 packages:
   - "packages/*"
-peerDependencyRules:
-  allowedVersions:
-    # eslint-plugin-jsx-a11y still declares ESLint 9 as its maximum peer, but it
-    # runs correctly on ESLint 10: it uses no API removed in ESLint 10.
-    'eslint-plugin-jsx-a11y>eslint': '10'
 overrides:
+  # eslint-plugin-jsx-a11y still declares ESLint 9 as its maximum peer, but it
+  # runs correctly on ESLint 10: it uses no API removed in ESLint 10.
+  'eslint-plugin-jsx-a11y>eslint:peer': '10'
   # Patched releases of transitive dev-tooling dependencies; all stay within
   # the major range expected by their consumers.
   'cross-spawn@<7.1.0': '7.1.2'
   'js-yaml@<4.3.2': '4.3.2'
-  '@typescript-eslint/utils@<8.74.0': '8.74.0'
+  '@typescript-eslint/utils@<8.76.0': '8.76.0'
+# TypeScript 7.1.2 was published on 2026-12-17; keep it installable inside
+# the minimum release age window.
 minimumReleaseAgeExclude:
-  - '@autonomos/cli@0.8.5'
-  - '@autonomos/core@0.8.5'
-  - eslint-plugin-storybook@11.0.1
-  - prettier@3.10.2
+  - typescript@7.1.2
+  - '@typescript/typescript-aix-ppc64@7.1.2'
+  - '@typescript/typescript-android-arm64@7.1.2'
+  - '@typescript/typescript-darwin-arm64@7.1.2'
+  - '@typescript/typescript-darwin-x64@7.1.2'
+  - '@typescript/typescript-freebsd-arm64@7.1.2'
+  - '@typescript/typescript-freebsd-x64@7.1.2'
+  - '@typescript/typescript-linux-arm64@7.1.2'
+  - '@typescript/typescript-linux-arm@7.1.2'
+  - '@typescript/typescript-linux-loong64@7.1.2'
+  - '@typescript/typescript-linux-mips64el@7.1.2'
+  - '@typescript/typescript-linux-ppc64@7.1.2'
+  - '@typescript/typescript-linux-riscv64@7.1.2'
+  - '@typescript/typescript-linux-s390x@7.1.2'
+  - '@typescript/typescript-linux-x64@7.1.2'
+  - '@typescript/typescript-netbsd-arm64@7.1.2'
+  - '@typescript/typescript-netbsd-x64@7.1.2'
+  - '@typescript/typescript-openbsd-arm64@7.1.2'
+  - '@typescript/typescript-openbsd-x64@7.1.2'
+  - '@typescript/typescript-sunos-x64@7.1.2'
+  - '@typescript/typescript-win32-arm64@7.1.2'
+  - '@typescript/typescript-win32-x64@7.1.2'
 # A publish is asynchronous: the registry accepts the upload and serves the
 # version later. The default of 0 reports success immediately, so an upload that
 # never becomes available still looks published and gets tagged.

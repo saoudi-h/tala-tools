@@ -1,4 +1,4 @@
-# AUTONOMOS PROTOCOL (v0.8.5-alpha)
+# AUTONOMOS PROTOCOL (v0.10.1-alpha)
 
 > This file defines the project's AI workflow contract. The workflows execute it. Do not duplicate workflow steps here.
 
@@ -24,13 +24,16 @@
 | File            | Location                   | Role                                                                  |
 | --------------- | -------------------------- | --------------------------------------------------------------------- |
 | `AGENT.md`      | Root + any subdirectory    | Durable guidance for its directory scope                              |
-| `TASKS.md`      | `.autonomos/TASKS.md`      | Open tasks and optional Current direction                             |
-| `ISSUES.md`     | `.autonomos/ISSUES.md`     | Optional intake: open and accepted issues only                        |
+| `TASKS.md`      | `.autonomos/TASKS.md`      | Legacy view of open tasks; current work lives in `tasks/<ID>.md`     |
+| `ISSUES.md`     | `.autonomos/ISSUES.md`     | Legacy view of open issues; current work lives in `issues/<ID>.md`   |
+| `tasks/`       | `.autonomos/tasks/`       | One file per open task (artifact format 5)                            |
+| `issues/`      | `.autonomos/issues/`      | One file per open issue (artifact format 5)                           |
 | `worklogs/`     | `.autonomos/worklogs/`     | Historical session evidence, not current guidance                     |
 | `archive/`      | `.autonomos/archive/`      | History (`closed/` registries, batches), searched only when justified |
 | `specs/`        | `.autonomos/specs/`        | Optional project-owned normative target state                         |
 | `decisions/`    | `.autonomos/decisions/`    | Optional project-owned decision records (ADRs)                        |
 | `DESIGN.md`     | Root or target scope       | Optional project-owned visual/interaction direction                   |
+| `PERSONA.md`    | Project root               | Required project-owned writing guidance, initially empty              |
 | `PROTOCOL.md`   | `.autonomos/PROTOCOL.md`   | This file — read-only reference                                       |
 | `manifest.json` | `.autonomos/manifest.json` | Protocol version and artifact format                                  |
 
@@ -40,6 +43,12 @@
 artifact. Use `/design` when a surface needs direction, critique, or
 design-knowledge extraction; keep the project's identity and examples local.
 The workflow supplies routing and evidence rules, not a universal visual style.
+
+## Project Voice
+
+Read the root `PERSONA.md` before drafting or revising prose for people, including docs, README files, issues, replies, PR descriptions and explanatory code comments. Apply each rule only to its stated audience or surface. The user's current wording request takes precedence. Internal protocol records follow Metadata Rules by default, with user-requested style where compatible with their required structure.
+
+A heading with no rules is valid. Keep one idea per rule, preserve its scope and consolidate changed preferences. Add examples only when a rule needs one. Capture explicit preferences during `/task` and review reusable feedback in `/crystallize`.
 
 ## AGENT.md Format Rules
 
@@ -113,7 +122,7 @@ Only user/project governance accepts a specification or decision as normative. A
 ## Current Context and Archival Lifecycle
 
 - Current context must support ordinary work without archives, and its size follows open work, not project age. Keep applicable guidance, accepted requirements/decisions, unresolved work, dependencies and necessary next actions discoverable. Acceptance is independent of implementation; dated temporary directives remain active until lifted or their stated end condition is met.
-- `TASKS.md` holds `[ ]`, `[/]` and `[!]` tasks; `ISSUES.md` holds open and accepted issues. When work closes, move its record in the same session to the append-only `.autonomos/archive/closed/TASKS.md` or `ISSUES.md` (`autonomos close <ID>`, or by hand). Unfinished work may be closed only as abandoned, with its reason. A completed child does not satisfy unmet parent acceptance criteria; a parent with open children stays current.
+- Open work lives in `.autonomos/tasks/<ID>.md` and `.autonomos/issues/<ID>.md` (artifact format 5). Allocate an ID with `autonomos new-id <PREFIX>`; its random suffix needs no coordination between branches. `TASKS.md` and `ISSUES.md` are legacy views: read `autonomos tasks` and `autonomos issues` for a bounded current view instead of opening the whole registry. When work closes, move its record in the same session to one file under `.autonomos/archive/closed/tasks/` or `issues/` named `<YYYY-MM-DD>-<ID>.md` (`autonomos close <ID>`, or by hand). The old registries stay readable for records not yet migrated; rerun `autonomos migrate` to absorb late entries. Unfinished work may be closed only as abandoned, with its reason. A completed child does not satisfy unmet parent acceptance criteria; a parent with open children stays current.
 - Record new task completion dates as `Completed: YYYY-MM-DD`; do not infer missing old dates. Age, a checkbox, absent code or a newer statement alone is not proof of obsolescence.
 - Before moving history, consolidate still-needed knowledge in its existing narrowest home. Optional `Current direction` in `TASKS.md` explains present aims, recent consequential outcomes and next work; rewrite it rather than append chronology. Keep progress out of `AGENT.md`.
 - Other history may form named batches under `.autonomos/archive/<batch>/` via `/reconcile`; create `archive/README.md` and batch directories on first use only. The index maps topics to records; it is not a second journal.
@@ -123,11 +132,23 @@ Only user/project governance accepts a specification or decision as normative. A
 
 ## Context Budgets
 
-Advisory limits reported by `autonomos status` (`--strict` makes them fail): root `AGENT.md` 8,000 bytes, local `AGENT.md` 4,000 bytes, `TASKS.md` 16 KB, `ISSUES.md` 24 KB, one task entry 300 characters, one worklog 2,500 bytes, and no closed record in current registries. Over budget, consolidate or move knowledge to its narrowest home before adding more; never delete a record or its content to meet a limit. `autonomos status` also flags tasks and issues removed or shortened since the last commit (`--since <rev>` to review a branch) whose words appear neither in the change nor in the files they link to. It also notes a change with no task edit, worklog or closure yet. A clean status checks structure, not completion. Root `AGENT.md` admits only guidance that applies to most tasks in the project.
+Advisory limits reported by `autonomos status` (`--strict` makes them fail): root `AGENT.md` 8,000 bytes, local `AGENT.md` 4,000 bytes, `PERSONA.md` 4,000 bytes, `TASKS.md` 16 KB, `ISSUES.md` 24 KB, one task entry 300 characters, one worklog 2,500 bytes, and no closed record in current registries. Over budget, consolidate or move knowledge to its narrowest home before adding more; never delete a record or its content to meet a limit. `autonomos status` also flags tasks and issues removed or shortened since the last commit (`--since <rev>` to review a branch) whose words appear neither in the change nor in the files they link to. It also notes a change with no task edit, worklog or closure yet. A clean status checks structure, not completion. Root `AGENT.md` admits only guidance that applies to most tasks in the project.
 
 ## Artifact Format and Migration
 
-`manifest.json` records `artifactFormat` (absent means 1); this protocol defines format 2. Installing a new protocol performs no automatic cleanup: `autonomos update` only replaces managed artifacts. `autonomos migrate` is the explicit, content-preserving upgrade: it closes finished records, moves pre-format-2 worklogs to `.autonomos/archive/worklogs-format-1/` so they stop serving as examples, repairs references and records the format. It also moves checked items without an ID tag, keeps git-ignored worklogs ignored, and lists closed records that still mention unfinished work. It ends with the next steps that finish the upgrade. Run it with `--dry-run` first, with unrelated changes committed (registering the migration task first is fine); move each reported follow-up into an open record, then resolve the remaining `status` findings with `/reconcile`. In a linked git worktree, rerun it after merging in each checkout that holds git-ignored worklogs.
+`manifest.json` records `artifactFormat` (absent means 1); format 3 adds the root `PERSONA.md` and its budget. `autonomos update` installs the empty file if absent and advances format 2 to 3 while leaving existing worklogs in place. Installing a new protocol performs no automatic cleanup of historical records. Format 1 projects still need the record migration. `autonomos migrate` is the explicit, content-preserving upgrade: it closes finished records, moves pre-format-2 worklogs to `.autonomos/archive/worklogs-format-1/` so they stop serving as examples, repairs references and records the format. It also moves checked items without an ID tag, keeps git-ignored worklogs ignored, and lists closed records that still mention unfinished work. It ends with the next steps that finish the upgrade. Run it with `--dry-run` first, with unrelated changes committed (registering the migration task first is fine); move each reported follow-up into an open record, then resolve the remaining `status` findings with `/reconcile`. In a linked git worktree, rerun it after merging in each checkout that holds git-ignored worklogs.
+
+## Agent Migrations
+
+Each migration has a stable ID and an introduction version. `autonomos update` keeps the pre-upgrade version as `migrationBaseVersion` on the first upgrade that supports agent migrations. A migration is pending when its introduction falls after that base and at or before `protocolVersion`, and its ID is absent from `completedMigrations`. A fresh install has no migration base. `autonomos status` reports pending IDs. Without the CLI, compare these manifest fields with the version and ID below.
+
+Run pending migrations in version order within an authorized task. Review the diff before recording success. Re-read the manifest, preserve all other fields and append the ID once to `completedMigrations` after verification. An interrupted or unresolved migration stays pending and resumes from the current files.
+
+### adopt-persona (0.9.0-alpha)
+
+1. Read the root and project-owned local `AGENT.md` files, along with any existing `PERSONA.md`. Inspect current guidance rather than dependencies, generated files or archives.
+2. Consolidate durable rules about prose for people in the root `PERSONA.md`, keeping their original scope, such as a package, audience or document type. Save and verify the destination before removing only the transferred wording from `AGENT.md`. Leave instructions for internal records (such as worklog language) and operating rules in their existing homes. Limit edits to lines needed for the transfer. Keep conflicting or ambiguous guidance in place with a task follow-up until resolved.
+3. Ensure the root `AGENT.md` tells agents to read `PERSONA.md` before writing for people. If no voice rules apply, keep the heading-only file. Verify the diff and record completion when all directives are accounted for.
 
 ## Task Format
 
@@ -142,6 +163,6 @@ One line per task: `` - [Status] **[ID]** Title `Priority` `Complexity` `` plus,
 
 ## Metadata Rules
 
-- **Language:** English unless AGENT.md says otherwise.
-- **Tone:** Technical, concise, fact-based.
+- **Language (protocol records):** English unless AGENT.md says otherwise.
+- **Tone (protocol records):** Technical, concise, fact-based.
 - **Continuity:** Refer to previous work as "we" or "the project".

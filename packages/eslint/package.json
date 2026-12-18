@@ -46,22 +46,22 @@
         "@tala-tools/prettier": "workspace:*",
         "@tala-tools/tsconfig": "workspace:*",
         "@types/eslint-plugin-jsx-a11y": "^6.10.1",
-        "@types/node": "^26.6.11",
+        "@types/node": "^26.6.12",
         "typescript": "6.0.3"
     },
     "dependencies": {
         "@eslint/config-helpers": "^0.7.0",
         "@eslint/js": "^10.0.1",
-        "@next/eslint-plugin-next": "^16.4.6",
-        "eslint-config-prettier": "^10.1.9",
-        "eslint-plugin-better-tailwindcss": "^4.11.0",
+        "@next/eslint-plugin-next": "^16.5.2",
+        "eslint-config-prettier": "^10.2.0",
+        "eslint-plugin-better-tailwindcss": "^4.12.0",
         "eslint-plugin-jsx-a11y": "^6.10.2",
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-regexp": "^3.3.3",
-        "eslint-plugin-storybook": "^11.0.1",
-        "eslint-plugin-turbo": "^2.11.13",
+        "eslint-plugin-storybook": "^11.0.7",
+        "eslint-plugin-turbo": "^2.11.16",
         "globals": "^17.15.0",
-        "typescript-eslint": "^8.74.0"
+        "typescript-eslint": "^8.76.0"
     },
     "peerDependencies": {
         "eslint": "^10.2.0",

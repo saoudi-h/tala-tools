@@ -22,14 +22,14 @@ State in 3–5 steps what you will do. The user must be able to say OK or adjust
 
 ## STEP 3 — Execute
 
-Register a new task as one line (format in `PROTOCOL.md`), mark it `[/]` in `.autonomos/TASKS.md`, then work. Evidence never goes into the task entry.
+Register a new task as `.autonomos/tasks/<ID>.md`, using an ID from `autonomos new-id <PREFIX>`; mark it `[/]` in that file, then work. Evidence never goes into the task entry.
 
 ## During execution
 
 1. **Before every non-trivial decision:** consult the relevant AGENT.md.
 2. Treat new information as a crystallization candidate, not an automatic `AGENT.md` entry. Investigate and correct established in-scope drift proactively; preserve valid subclaims.
-3. Keep session evidence with the task; route durable guidance only during `/crystallize`.
+3. If the owner gives a writing rule for future work, update root `PERSONA.md` before drafting. Keep the scope of each rule and apply one-off edits only to the current text. Keep session evidence with the task and route other durable guidance during `/crystallize`.
 
 ## End of task
 
-Mark `[x]` only if complete, `[!]` only if an unresolved dependency prevents progress, or keep `[/]` for partial work. Invoke `/crystallize`.
+Read and execute `/crystallize` before closing the task. Mark `[x]` only if complete, `[!]` only if an unresolved dependency prevents progress, or keep `[/]` for partial work.
